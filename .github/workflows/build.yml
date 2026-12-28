@@ -1,0 +1,16 @@
+name: Build ELV App EXE
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed ELV_Learning_App.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELV_Learning_App
+          path: dist/ELV_Learning_App.exe
